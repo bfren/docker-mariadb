@@ -1,4 +1,4 @@
-FROM quay.io/bfren/debian-s6:bookworm-5.0.5
+FROM quay.io/bfren/debian-s6:bookworm-5.0.6
 
 ARG BF_IMAGE
 ARG BF_PUBLISHING
