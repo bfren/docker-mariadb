@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [10.1.3] - 2026-12-16
+
+### Security
+
+- Base image updated to `bfren/debian-s6` [5.0.7](https://github.com/bfren/docker-debian-s6/blob/v5.0.7/CHANGELOG.md),
+  which fixes a use-after-free in BusyBox `awk` (CVE-2026-38753). The MariaDB and Debian versions are unchanged.
+
 ## [10.1.2] - 2026-12-06
 
 ### Changed
@@ -88,6 +95,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that much memory to back up.
 - `db-export dump` is refused - `/backup/dump.sql` would be restored on the next start.
 
+[10.1.3]: https://github.com/bfren/docker-mariadb/compare/v10.1.2...v10.1.3
 [10.1.2]: https://github.com/bfren/docker-mariadb/compare/v10.1.1...v10.1.2
 [10.1.1]: https://github.com/bfren/docker-mariadb/compare/v10.1.0...v10.1.1
 [10.1.0]: https://github.com/bfren/docker-mariadb/compare/v10.0.3...v10.1.0
