@@ -1,4 +1,4 @@
-FROM quay.io/bfren/debian-s6:trixie-5.0.6
+FROM quay.io/bfren/debian-s6:trixie-5.0.7
 
 ARG BF_IMAGE
 ARG BF_PUBLISHING
