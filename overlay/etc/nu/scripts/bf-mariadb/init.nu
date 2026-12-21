@@ -11,9 +11,12 @@ export def install []: nothing -> nothing {
     ]
     { ^mariadb-install-db ...$install_args } | bf handle
 
-    # set server config permissions
+    # set server config permissions - root owns /etc/my.cnf* so a process running as dbadm (e.g. a compromised
+    # server) can't inject mariadbd-safe options such as --mysqld or --malloc-lib, which the root mariadbd-safe
+    # process reads and acts on before dropping privileges. dbadm keeps group read. Same escalation as
+    # docker-nginx#229; keep in step with ch.d/13-conf.
     bf write debug "Setting server config permissions."
-    ["/etc/my.cnf*" "dbadm:dbadm" "0440" "0750"] | bf ch apply
+    ["/etc/my.cnf*" "root:dbadm" "0440" "0550"] | bf ch apply
 }
 
 # Remove the initialisation script - it contains passwords, and MariaDB runs it on every start while it exists, which

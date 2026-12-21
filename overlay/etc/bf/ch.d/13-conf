@@ -1,2 +1,2 @@
-/etc/my.cnf dbadm:dbadm 0400
-/etc/my.cnf.d dbadm:dbadm 0400 0500
+/etc/my.cnf root:dbadm 0440
+/etc/my.cnf.d root:dbadm 0440 0550

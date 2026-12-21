@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which moves to Nushell 0.118.0 - your own Nushell scripts may need changes. The MariaDB and Debian versions are
   unchanged.
 
+### Security
+
+- `/etc/my.cnf` and `/etc/my.cnf.d` now belong to `root:dbadm` rather than `dbadm:dbadm`. MariaDB runs `mariadbd-safe`
+  as root, and it reads start-up options (such as `--mysqld` and `--malloc-lib`) from these files, so a process running
+  as the `dbadm` user - for example a compromised server - could previously rewrite them to execute code as root in the
+  container. The server still reads its configuration as before.
+
 ## [10.1.3] - 2026-12-16
 
 ### Security
