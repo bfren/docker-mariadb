@@ -4,7 +4,9 @@ set -euo pipefail
 
 
 #======================================================================================================================
-# Execute mariadb-upgrade executable.
+# Execute mariadb-upgrade executable - as dbadm, because it is a client so does not need root, and it keeps a file in
+# /data. This is done here and not in the cron job, as the file has to have the same owner whether this is run by S6,
+# cron or hand - if root creates it, dbadm can't update it and the upgrade fails.
 #======================================================================================================================
 
-exec mariadb-upgrade --user=root --password=${BF_DB_ROOT_PASSWORD} --force
+exec s6-setuidgid dbadm mariadb-upgrade --user=root --password=${BF_DB_ROOT_PASSWORD} --force

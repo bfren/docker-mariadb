@@ -53,3 +53,7 @@ export def commands__monthly_upgrade_check_is_scheduled [] {
     assert ($path | path exists)
     assert ((open --raw $path) =~ '(?m)^db-upgrade$') "the monthly job should run db-upgrade"
 }
+
+export def commands__upgrade_does_not_run_as_root [] {
+    assert (open --raw /usr/bin/bf/db-upgrade | str contains "exec s6-setuidgid dbadm mariadb-upgrade")
+}

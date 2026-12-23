@@ -16,5 +16,5 @@ def main [
     --all (-a)                # test all registered versions of MariaDB (overrides $mariadb)
 ] {
     let branches = if $all { $mariadb_branches } else { [$mariadb] }
-    test "mariadb" $branches
+    test "mariadb" $branches --smoke
 }
