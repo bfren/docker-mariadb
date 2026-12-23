@@ -37,6 +37,7 @@ jobs:
         mariadb${FOLDER}-${VERSION}
         mariadb${MARIADB_BUILD}
         mariadb${MARIADB_BUILD}-${VERSION}
+      smoke-test: ./smoke.sh
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
