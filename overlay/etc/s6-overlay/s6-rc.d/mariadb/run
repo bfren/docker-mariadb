@@ -23,12 +23,15 @@ def main [
     let init_file = bf env DB_INIT_FILE
     let init_args = if ($init_file | bf fs is_not_file) { [] } else { [$"--init-file=($init_file)"] }
 
-    # launch MariaDB service
+    # create the socket directory - mariadbd-safe did this, but mariadbd does not
+    let socket_dir = "/run/mysqld"
+    mkdir $socket_dir
+    bf ch --owner dbadm:dbadm --mode 0755 $socket_dir
+
+    # launch MariaDB service - mariadbd and not mariadbd-safe, which ignores SIGTERM, so docker stop could not stop the
+    # server and Docker killed it (docker-mariadb#247). mariadbd-safe is for restarting the server, which S6 and Docker do.
+    # s6-setuidgid and not the --user option, so that the server never has root's permissions
     bf write $"Starting MariaDB (versions get_server_version)."
     if ($init_args | is-not-empty) { bf write "Using initialisation file." }
-    let args = [
-        "--user=dbadm"
-        ...$init_args
-    ]
-    bf-s6 svc launch mariadbd-safe ...$args
+    bf-s6 svc launch s6-setuidgid dbadm mariadbd ...$init_args
 }

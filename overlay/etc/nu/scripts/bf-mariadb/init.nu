@@ -17,10 +17,9 @@ export def install []: nothing -> nothing {
     bf write debug "Setting data permissions."
     [(bf env DB_DATA) "dbadm:dbadm" "0600" "0700"] | bf ch apply
 
-    # set server config permissions - root owns /etc/my.cnf* so a process running as dbadm (e.g. a compromised
-    # server) can't inject mariadbd-safe options such as --mysqld or --malloc-lib, which the root mariadbd-safe
-    # process reads and acts on before dropping privileges. dbadm keeps group read. Same escalation as
-    # docker-nginx#229; keep in step with ch.d/13-conf.
+    # set server config permissions - root owns /etc/my.cnf* so a process running as dbadm (e.g. a compromised server) can't
+    # change options that MariaDB's programs read when root runs them, e.g. mariadb-install-db above. dbadm keeps group
+    # read. Same escalation as docker-nginx#229; keep in step with ch.d/13-conf.
     bf write debug "Setting server config permissions."
     ["/etc/my.cnf*" "root:dbadm" "0440" "0550"] | bf ch apply
 }
