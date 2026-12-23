@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [10.1.5] - 2026-12-23
+
+### Changed
+
+- MariaDB is started directly instead of by `mariadbd-safe`, so settings in a `[mariadbd-safe]` section of your own
+  configuration files are no longer used.
+- Base image updated to `bfren/debian-s6` [5.0.9](https://github.com/bfren/docker-debian-s6/blob/v5.0.9/CHANGELOG.md).
+  The MariaDB and Debian versions are unchanged.
+
+### Fixed
+
+- `docker stop` shuts MariaDB down cleanly ([#247](https://github.com/bfren/docker-mariadb/issues/247)). Before,
+  `mariadbd-safe` ignored the request to stop, so Docker waited for its timeout and then killed the container, and
+  MariaDB had to run crash recovery on the next start.
+
+### Security
+
+- The server never runs as root - before, it was started as root and then changed to `dbadm`, and `mariadbd-safe` kept
+  running as root beside it.
+- `db-upgrade`, including the monthly check, runs `mariadb-upgrade` as `dbadm` instead of root
+  ([docker-alpine-s6#228](https://github.com/bfren/docker-alpine-s6/issues/228)).
+
 ## [10.1.4] - 2026-12-21
 
 ### Changed
@@ -110,6 +132,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that much memory to back up.
 - `db-export dump` is refused - `/backup/dump.sql` would be restored on the next start.
 
+[10.1.5]: https://github.com/bfren/docker-mariadb/compare/v10.1.4...v10.1.5
 [10.1.4]: https://github.com/bfren/docker-mariadb/compare/v10.1.3...v10.1.4
 [10.1.3]: https://github.com/bfren/docker-mariadb/compare/v10.1.2...v10.1.3
 [10.1.2]: https://github.com/bfren/docker-mariadb/compare/v10.1.1...v10.1.2

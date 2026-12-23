@@ -65,9 +65,9 @@ Images are published to Docker Hub (`bfren/mariadb`) and Quay.io (`quay.io/bfren
 | `mariadbX.Y`           | `mariadb11.8`           | You want the latest image for a MariaDB version |
 | `mariadbX.Y-MAJOR`     | `mariadb11.8-10`        | You want updates, but not breaking changes      |
 | `mariadbX.Y-MINOR`     | `mariadb11.8-10.1`      | You want fixes only - **recommended**           |
-| `mariadbX.Y-VERSION`   | `mariadb11.8-10.1.4`    | You want to pin this image exactly              |
+| `mariadbX.Y-VERSION`   | `mariadb11.8-10.1.5`    | You want to pin this image exactly              |
 | `mariadbX.Y.Z`         | `mariadb11.8.10`        | You want an exact MariaDB release               |
-| `mariadbX.Y.Z-VERSION` | `mariadb11.8.10-10.1.4` | You want to pin both                            |
+| `mariadbX.Y.Z-VERSION` | `mariadb11.8.10-10.1.5` | You want to pin both                            |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -221,14 +221,14 @@ The health check (inherited from the base image: every 30 seconds) connects as t
 ## Testing
 
 ```sh
-./test.nu              # builds MariaDB 13.0 and runs /test
+./test.nu              # builds MariaDB 13.0, runs /test and then smoke.sh
 ./test.nu 11.4         # or any version directory
 ./test.nu --all        # every version, in parallel
 ./run.sh 11.8          # builds and opens a shell, with /data, /backup and /ssl in this directory
 ./generate.sh          # regenerates the Dockerfiles from Dockerfile.esh
 ```
 
-`/test` runs this image's tests alongside the base images' tests: the initialisation script, `my.cnf`, SSL certificate generation, version detection, and backup, restore, export and import (using stub `mariadb` executables, so no server is needed).
+`/test` runs this image's tests alongside the base images' tests: the initialisation script, `my.cnf`, SSL certificate generation, version detection, and backup, restore, export and import (using stub `mariadb` executables, so no server is needed). `smoke.sh` starts the image normally and checks that the server runs as `dbadm`, that the monthly upgrade job works, and that `docker stop` shuts the server down cleanly without losing data.
 
 ## Troubleshooting
 
